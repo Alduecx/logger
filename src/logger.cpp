@@ -80,7 +80,7 @@ ErrorCode Logger::SetLevel(LogLevel newLevel) {
 
 ErrorCode Logger::LogHelper(std::string_view message, LogLevel level) {
   if (message.empty()) {
-    return ErrorCode::ERR_INVALID_ARGUMENT;
+    return ErrorCode::ERR_EMPTY_MESSAGE;
   }
 
   if (level < state_.defaultLevel) {

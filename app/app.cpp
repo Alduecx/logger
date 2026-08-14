@@ -46,6 +46,13 @@ void Application::RunWorker() {
     }
 
     if (err != logger::ErrorCode::SUCCESS) {
+      /*
+      For simplicity, I left it like this. But in case of a breakdown, you can:
+        1. Create a new file with the name + id
+        2. Inform the main thread and send a message to the user (the most
+      preferred one)
+        3. Urgently complete the entire program (bad, but can)
+      */
       std::cerr << "[Write error] " << errorDescription(err)
                 << " (code: " << static_cast<int>(err) << ")" << std::endl;
     }
@@ -114,7 +121,8 @@ void Application::ProcessSetLevel(const std::string& levelStr) {
   if (err == logger::ErrorCode::SUCCESS) {
     std::cout << "Level changed to " << levelStr << std::endl;
   } else {
-    std::cerr << "Failed to change level: " << errorDescription(err) << std::endl;
+    std::cerr << "Failed to change level: " << errorDescription(err)
+              << std::endl;
   }
 }
 
@@ -145,6 +153,8 @@ void Application::ProcessMessage(const std::string& first,
   LogTask task;
   task.level = level;
   task.message = std::move(message);
+
+  // Don't check result of logger.
   queue_.Push(std::move(task));
 }
 

@@ -9,15 +9,14 @@ namespace {
 
 int failures = 0;
 
-#define CHECK(cond)                                                       \
-  do {                                                                    \
-    if (!(cond)) {                                                        \
-      std::cerr << "FAIL: " #cond " (line " << __LINE__ << ")"            \
-                << std::endl;                                             \
-      ++failures;                                                         \
-    } else {                                                              \
-      std::cout << "PASS: " #cond << std::endl;                           \
-    }                                                                     \
+#define CHECK(cond)                                                          \
+  do {                                                                       \
+    if (!(cond)) {                                                           \
+      std::cerr << "FAIL: " #cond " (line " << __LINE__ << ")" << std::endl; \
+      ++failures;                                                            \
+    } else {                                                                 \
+      std::cout << "PASS: " #cond << std::endl;                              \
+    }                                                                        \
   } while (0)
 
 std::string readFile(const std::string& path) {
@@ -40,7 +39,7 @@ int main() {
 
   CHECK(logger.Log("hello world") == logger::ErrorCode::SUCCESS);
   CHECK(logger.Log("", logger::LogLevel::ERROR) ==
-        logger::ErrorCode::ERR_INVALID_ARGUMENT);
+        logger::ErrorCode::ERR_EMPTY_MESSAGE);
 
   CHECK(logger.SetLevel(logger::LogLevel::ERROR) == logger::ErrorCode::SUCCESS);
   CHECK(logger.Log("filtered info", logger::LogLevel::INFO) ==

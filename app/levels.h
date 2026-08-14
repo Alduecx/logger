@@ -31,8 +31,8 @@ inline std::string_view errorDescription(logger::ErrorCode code) {
       return "failed to open log file";
     case logger::ErrorCode::ERR_WRITE_FILE:
       return "failed to write to log file";
-    case logger::ErrorCode::ERR_INVALID_ARGUMENT:
-      return "invalid argument";
+    case logger::ErrorCode::ERR_EMPTY_MESSAGE:
+      return "empty message";
   }
   return "unknown error";
 }

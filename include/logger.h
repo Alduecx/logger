@@ -12,9 +12,8 @@ enum class ErrorCode {
   ERR_NOT_INITIALIZED = -2,
   ERR_OPEN_FILE = -3,
   ERR_WRITE_FILE = -4,
-  ERR_INVALID_ARGUMENT = -5
+  ERR_EMPTY_MESSAGE = -5
 };
-
 
 //! NOTE: The logger is NOT thread-safe and assumes a single writer thread
 class Logger {
@@ -34,7 +33,6 @@ class Logger {
   Logger& operator=(Logger&&) = delete;
 
  private:
-
   ErrorCode LogHelper(std::string_view message, LogLevel level);
   Logger() = default;
   ~Logger() = default;
