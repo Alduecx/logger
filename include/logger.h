@@ -21,7 +21,7 @@ class Logger {
 
   // It's important to call Init first
   //
-  // NOTE: Еhe logger is NOT thread-safe and assumes a single writer thread
+  // NOTE: The logger is NOT thread-safe and assumes a single writer thread
   ErrorCode Init(std::string_view filename, LogLevel defaultLevel);
 
   ErrorCode SetLevel(LogLevel newLevel);
