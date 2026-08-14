@@ -1,8 +1,6 @@
 #pragma once
 
 #include <fstream>
-#include <memory>
-#include <mutex>
 #include <string_view>
 
 namespace logger {
@@ -22,6 +20,8 @@ class Logger {
   static Logger& Instance();
 
   // It's important to call Init first
+  //
+  // NOTE: Еhe logger is NOT thread-safe and assumes a single writer thread
   ErrorCode Init(std::string_view filename, LogLevel defaultLevel);
 
   ErrorCode SetLevel(LogLevel newLevel);
@@ -43,7 +43,6 @@ class Logger {
     std::ofstream file;
     logger::LogLevel defaultLevel;
     bool wasInitialized = false;
-    std::mutex mtx;
   };
 
   LoggerState state_;

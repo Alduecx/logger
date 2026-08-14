@@ -1,8 +1,8 @@
 #include <chrono>
 #include <ctime>
 #include <fstream>
-#include <mutex>
 #include <ostream>
+#include <string>
 #include <string_view>
 
 #include "logger.h"
@@ -27,6 +27,7 @@ std::ostream& operator<<(std::ostream& os, logger::LogLevel level) {
   return os << toString(level);
 }
 
+// POSIX-only
 std::string GetCurrTimeString() {
   auto now = std::chrono::system_clock::now();
   auto time = std::chrono::system_clock::to_time_t(now);
@@ -48,8 +49,6 @@ Logger& Logger::Instance() {
 }
 
 ErrorCode Logger::Init(std::string_view filename, LogLevel defaultLevel) {
-  std::lock_guard lock(state_.mtx);
-
   if (state_.wasInitialized) {
     return ErrorCode::ERR_ALREADY_INITIALIZED;
   }
@@ -70,7 +69,6 @@ ErrorCode Logger::Init(std::string_view filename, LogLevel defaultLevel) {
 }
 
 ErrorCode Logger::SetLevel(LogLevel newLevel) {
-  std::lock_guard lock(state_.mtx);
   if (!state_.wasInitialized) {
     return ErrorCode::ERR_NOT_INITIALIZED;
   }
@@ -80,7 +78,6 @@ ErrorCode Logger::SetLevel(LogLevel newLevel) {
   return ErrorCode::SUCCESS;
 }
 
-// Call only with a locked mutex
 ErrorCode Logger::LogHelper(std::string_view message, LogLevel level) {
   if (message.empty()) {
     return ErrorCode::ERR_INVALID_ARGUMENT;
@@ -94,10 +91,7 @@ ErrorCode Logger::LogHelper(std::string_view message, LogLevel level) {
               << "[" << level << "] " << message << std::endl;
 
   if (state_.file.fail()) {
-    // clear ostream (not file)
     state_.file.clear();
-    // Can create new file or something else...
-
     return ErrorCode::ERR_WRITE_FILE;
   }
 
@@ -105,7 +99,6 @@ ErrorCode Logger::LogHelper(std::string_view message, LogLevel level) {
 }
 
 ErrorCode Logger::Log(std::string_view message) {
-  std::lock_guard lock(state_.mtx);
   if (!state_.wasInitialized) {
     return ErrorCode::ERR_NOT_INITIALIZED;
   }
@@ -114,7 +107,6 @@ ErrorCode Logger::Log(std::string_view message) {
 }
 
 ErrorCode Logger::Log(std::string_view message, LogLevel level) {
-  std::lock_guard lock(state_.mtx);
   if (!state_.wasInitialized) {
     return ErrorCode::ERR_NOT_INITIALIZED;
   }
