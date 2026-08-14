@@ -15,13 +15,13 @@ enum class ErrorCode {
   ERR_INVALID_ARGUMENT = -5
 };
 
+
+//! NOTE: The logger is NOT thread-safe and assumes a single writer thread
 class Logger {
  public:
   static Logger& Instance();
 
   // It's important to call Init first
-  //
-  // NOTE: The logger is NOT thread-safe and assumes a single writer thread
   ErrorCode Init(std::string_view filename, LogLevel defaultLevel);
 
   ErrorCode SetLevel(LogLevel newLevel);
