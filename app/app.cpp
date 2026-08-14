@@ -53,7 +53,7 @@ void Application::RunWorker() {
       preferred one)
         3. Urgently complete the entire program (bad, but can)
       */
-      std::cerr << "[Write error] " << errorDescription(err)
+      std::cerr << "\n[Write error] " << errorDescription(err)
                 << " (code: " << static_cast<int>(err) << ")" << std::endl;
     }
   }
